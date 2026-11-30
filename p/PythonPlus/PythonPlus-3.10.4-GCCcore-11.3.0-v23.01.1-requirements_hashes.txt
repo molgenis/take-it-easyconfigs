@@ -1592,9 +1592,9 @@ nbclient==0.7.2 \
     # via
     #   -r /home/umcg-rkanninga/PythonPlus-3.10.4-GCCcore-11.3.0-v22.11.4-requirements.txt
     #   nbconvert
-nbconvert==7.2.7 \
-    --hash=sha256:8b727b0503bf4e0ff3907c8bea030d3fc4015fbee8669ac6ac2a5a6668b49d5e \
-    --hash=sha256:e057f1f87a6ac50629b724d9a46b40e2ba394d6f20ee7f33f4acef1928a15af3
+nbconvert==7.17.2 \
+    --hash=sha256:344a218e8595117ce37396ed025d994f146d076226ebac59255a2fa085ab24d8 \
+    --hash=sha256:6a143c11c00bf831604da4b1be4347d36ea52367057eb920135d69bc2862fed2
     # via
     #   -r /home/umcg-rkanninga/PythonPlus-3.10.4-GCCcore-11.3.0-v22.11.4-requirements.txt
     #   nbsphinx
