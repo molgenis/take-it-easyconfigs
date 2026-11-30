@@ -725,9 +725,9 @@ distlib==0.3.6 \
     # via
     #   -r /home/umcg-rkanninga/PythonPlus-3.10.4-GCCcore-11.3.0-v22.11.4-requirements.txt
     #   virtualenv
-django==4.1.5 \
-    --hash=sha256:4b214a05fe4c99476e99e2445c8b978c8369c18d4dea8e22ec412862715ad763 \
-    --hash=sha256:ff56ebd7ead0fd5dbe06fe157b0024a7aaea2e0593bb3785fb594cf94dad58ef
+django==5.2.17 \
+    --hash=sha256:9d4d93be539a18ab80d058eb515900e10951e04c537c5a6b394fc49528d3251f \
+    --hash=sha256:f04fb3b36ee119e1af4fa1d397d5fd6cf12700f49321e84d4f4c642c5b1973db
     # via -r /home/umcg-rkanninga/PythonPlus-3.10.4-GCCcore-11.3.0-v22.11.4-requirements.txt
 docopt==0.6.2 \
     --hash=sha256:49b3a825280bd66b3aa83585ef59c4a8c82f2c8a522dbe754a8bc8d08c85c491
