@@ -1,0 +1,145 @@
+# to resolve dependency hell the following script was used to produce the unversioned package list below
+# containing root packages from PythonPlus-3.10.4-GCCcore-11.3.0-v23.01.1
+#
+#!/usr/bin/env bash
+#set -euo pipefail
+#
+#curl -fsSL "https://raw.githubusercontent.com/molgenis/take-it-easyconfigs/main/p/PythonPlus/PythonPlus-3.10.4-GCCcore-11.3.0-v23.01.1-requirements_hashes.txt" |
+#awk '
+#function output() {
+#  if (package != "" && !has_dependency) {
+#      print package
+#  }
+#}
+#
+#/^[[:alnum:]_.-]+[[:space:]]*==/ {
+#  output()
+#
+#  package = $1
+#  sub(/==.*/, "", package)
+#
+#  has_dependency = 0
+#  in_via = 0
+#  next
+#}
+#
+#/^[[:space:]]*# via([[:space:]]|$)/ {
+#  in_via = 1
+#
+#  line = $0
+#  sub(/^[[:space:]]*# via[[:space:]]*/, "", line)
+#  if (line != "" && line !~ /^-r[[:space:]]/)
+#    has_dependency = 1
+#
+#  next
+#}
+#
+#/^[[:space:]]*#[[:space:]]+/ && in_via {
+#  line = $0
+#  sub(/^[[:space:]]*#[[:space:]]*/, "", line)
+#
+#  if (line !~ /^-r[[:space:]]/)
+#    has_dependency = 1
+#
+#  next
+#}
+#
+#/^$/ {
+#  in_via = 0
+#}
+#
+#END {
+#  output()
+#}
+#'
+apipkg
+argcomplete
+argon2-cffi
+atomicwrites
+bcrypt
+biopython
+blurb
+bottle
+brotlipy
+cachy
+chardet
+cmarkgfm
+collective-checkdocs
+colorama
+configparser
+contextlib2
+cssselect
+cython
+django
+docopt
+docutils-stubs
+dpcontracts
+ete3
+fastnumbers
+fields
+flake8-import-order
+flaky
+funcsigs
+genmod
+genshi
+h5py
+hunter
+hypothesis
+importlib-resources
+ipaddress
+ipython-genutils
+ipywidgets
+jsonpointer
+lark-parser
+livereload
+lxml
+matplotlib
+mkdocs
+mock
+mypy
+natsort
+nbsphinx
+nose-exclude
+nose-warnings-filters
+passlib
+pathlib2
+pebble
+pretend
+process-tests
+prometheus-client
+pyblake2
+pylev
+pyopenssl
+pypiserver
+pysam
+pytest-black-multipy
+pytest-checkdocs
+pytest-cov
+pytest-flake8
+pytest-forked
+pytest-localserver
+pytest-timeout
+pytest-xdist
+python-lzo
+pyvcf3
+rfc3987
+scandir
+scikit-learn
+selenium
+send2trash
+simplegeneric
+simplejson
+sphinx-rtd-theme
+sphinxcontrib-github-alt
+statsmodels
+strict-rfc3339
+terminado
+testpath
+tqdm
+traceback2
+twine
+typed-ast
+webcolors
+wheel
+xgboost
+xonsh
