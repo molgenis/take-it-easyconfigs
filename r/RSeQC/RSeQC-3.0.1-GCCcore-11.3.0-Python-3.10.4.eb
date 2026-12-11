@@ -1,4 +1,4 @@
-easyblock = 'PythonBundle'
+easyblock = 'PythonPackage'
 
 name = 'RSeQC'
 version = '3.0.1'
@@ -18,39 +18,29 @@ builddependencies = [('binutils', '2.38')]
 
 dependencies = [
     ('Python', pyver, '-bare'),
-    ('PythonPlus', pyver, '-v23.01.1', ('GCCcore', '11.3.0')),
     ('cURL', '7.83.0', '', ('GCCcore', '11.3.0')),
 ]
 
-#
-# This is a bundle of extra Python packages to be used with a "bare" Python installation.
-#
-exts_defaultclass = 'PythonPackage'
-exts_filter = ('python -c "import %(ext_name)s"', "")
-exts_default_options = {
-    'download_dep_fail': True,
-    'use_pip': True,
-}
+# make sure they do not involve pip or setuptools as those two should be
+# alredy included in python core
+sources = ['%(name)s-%(version)s-requirements-hashes.txt']
+checksums = ['aabe8030d5006b0cae7662ba984df2252aec530022910d199cabf3d65264129f']
 
-exts_list = [
-    ('pyBigWig', '0.3.17', {
-        'modulename': 'pyBigWig',
-        'source_urls': ['https://files.pythonhosted.org/packages/source/p/pyBigWig/'],
-        'checksums': ['41f64f802689ed72e15296a21a4b7abd3904780b2e4f8146fd29098fc836fd94'],
-    }),
-    ('RSeQC', version, {
-        'modulename': 'qcmodule',
-        'source_urls': ['https://files.pythonhosted.org/packages/source/r/RSeQC/'],
-        'checksums': ['d5f4cb2c24a7348929f5c4947d84c5869e8cd2cba5ba5248d991ebb37c4c6b3d'],
-    }),
-]
+pip_ignore_installed = False
+sanity_pip_check = True
+unpack_sources = False
+use_pip = True
+use_pip_for_deps = True
+use_pip_requirement = True
+
+options = {'modulename': 'qcmodule'}
 
 sanity_check_paths = {
-    'files': ['bin/bam_stat.py', 'bin/overlay_bigwig.py', 'bin/split_paired_bam.py'],
+    'files': ['bin/tin.py'],
     'dirs': ['bin', 'lib/python3.10/site-packages']
 }
 
-sanity_check_commands = ['bam_stat.py --help']
+sanity_check_commands = ['tin.py --help']
 
 moduleclass = 'bio'
 modextrapaths = {'PYTHONPATH': ['lib/python%(pyver)s/site-packages']}
