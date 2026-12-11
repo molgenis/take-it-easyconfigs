@@ -9,6 +9,6 @@ description = """High-performance Java Development Kit (JDK) that enables ahead-
 
 toolchain = SYSTEM
 
-dependencies = [('GraalVM', '%(version)s.0.0')]
+dependencies = [('GraalVM', '%(version)s.6.5.1')]
 
 moduleclass = 'lang'
