@@ -1,0 +1,52 @@
+
+easyblock = 'PackedBinary'
+
+name = 'gVCF2BED'
+version = '1.3.0'
+local_ngsutilsreleaseversion = '26.12.1'
+
+homepage = 'https://github.com/molgenis/ngs-utils'
+description = """Collection of notes and scripts related to NGS """
+
+toolchain = {'name': 'GCCcore', 'version': '15.2.0'}
+
+#
+# Example URL: https://github.com/molgenis/ngs-utils/archive/23.04.1/23.04.1.tar.gz
+#
+source_urls = ['http://github.com/molgenis/ngs-utils/archive/%s' % local_ngsutilsreleaseversion]
+sources = ['%s.tar.gz' % local_ngsutilsreleaseversion]
+
+checksums = ['bfc1a3743ed55dbc97c05a3ef8dd1c9906d394f8ad08f70a6d482b1a1c925ebe']
+dependencies = [ 
+    ('gVCF2BEDPyDepBundle','1.3.0' ,'-Python-3.14'),
+]
+
+extract_sources = True
+
+install_cmds = [
+    'mkdir -p %(installdir)s/bin',
+    'cp -a %%(builddir)s/ngs-utils-%s/bin/gvcf2bed2.py %%(installdir)s/bin/' % local_ngsutilsreleaseversion,
+    'cp -a %%(builddir)s/ngs-utils-%s/bin/group_per_gene.py %%(installdir)s/bin/' % local_ngsutilsreleaseversion,
+    'chmod 775 %(installdir)s/bin/*.py',
+]
+#postinstallcmds = [
+#    'chmod -R 775 %(installdir)s/bin/*.py',
+#]
+
+sanity_check_paths = {
+    'files': ['bin/gvcf2bed2.py', 'bin/group_per_gene.py'],
+    'dirs': []
+}
+
+modextrapaths = {'PATH': 'bin'}
+
+modloadmsg = """
+===============================================================================
+Show usage:
+       gvcf2bed2.py --help
+
+===============================================================================
+"""
+
+
+moduleclass = 'bio'
