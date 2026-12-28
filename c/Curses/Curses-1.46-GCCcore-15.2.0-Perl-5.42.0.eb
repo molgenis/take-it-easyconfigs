@@ -1,0 +1,27 @@
+easyblock = 'PerlModule'
+
+name = 'Curses'
+version = '1.46'
+versionsuffix = '-Perl-%(perlver)s'
+
+homepage = 'http://www.perl.org/'
+description = """The Perl Curses module provides the interface between Perl and a curses library."""
+
+toolchain = {'name': 'GCCcore', 'version': '15.2.0'}
+toolchainopts = {'optarch': True, 'pic': True}
+
+source_urls = ['https://cpan.metacpan.org/authors/id/G/GI/GIRAFFED']
+sources = [SOURCE_TAR_GZ]
+checksums = ['9631d6e3e2859c85913d8b8724f61fbebb9e932e9e50aa0493a4e0276660a3f9']
+
+dependencies = [
+    ('Perl', '5.42.0',),
+    ('ncurses', '6.6'),
+]
+
+sanity_check_paths = {
+    'files': ['lib/perl5/site_perl/%(perlver)s/x86_64-linux-thread-multi/%(name)s.pm'],
+    'dirs': [],
+}
+
+moduleclass = 'lang'
