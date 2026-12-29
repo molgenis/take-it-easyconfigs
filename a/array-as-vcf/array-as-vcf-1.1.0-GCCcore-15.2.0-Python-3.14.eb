@@ -1,0 +1,37 @@
+easyblock = 'PythonPackage'
+
+name = 'array-as-vcf'
+version = '1.1.0'
+local_pyver = '3.14'
+versionsuffix = '-Python-%s' % (local_pyver)
+
+homepage = 'https://github.com/LUMC/array-as-vcf'
+description = """array-as-vcf is a small library and tool to convert common SNP array formats to VCF format."""
+
+toolchain = {'name': 'GCCcore', 'version': '15.2.0'}
+toolchainopts = {'pic': True}
+
+source_urls = ['https://github.com/LUMC/array-as-vcf/archive/']
+
+sources = ['%(version)s.tar.gz']
+checksums = [
+'a05076692cb41772c293406bdc8237849bff1a614ffc1dcd3c3922c6dabe3132'
+]
+
+use_pip = True
+sanity_pip_check = True
+
+dependencies = [
+        ('Python', local_pyver, '-%(toolchain_name)s-%(toolchain_version)s', SYSTEM),
+]
+
+sanity_check_paths = {
+    'files': ['bin/array-as-vcf'],
+    'dirs': ['bin'],
+}
+
+sanity_check_commands = [
+    "array-as-vcf --help"
+]
+
+moduleclass = 'bio'
