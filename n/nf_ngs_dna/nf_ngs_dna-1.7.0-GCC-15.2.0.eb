@@ -9,7 +9,7 @@ easyblock = 'Tarball'
 
 source_urls = [('https://github.com/molgenis/%s/archive/' % (name))]
 sources = [('%s.tar.gz' % (version))]
-checksums = [('sha256', '60a2769b3e6a3ae7790bffd7e18e6e8a4b9b4e46d60c10fa796acc44919a134c')]
+checksums = [('sha256', 'cf9fe41412f6e8541d1a093171985ec9729328a7ab84a6dfa2229561014a55a0')]
 
 dependencies = [
     ('BCFtools', '1.23.1'),
