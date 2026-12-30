@@ -14,11 +14,11 @@ easyblock = 'Tarball'
 source_urls = [('http://github.com/molgenis/%s/archive/' % (name))]
 sources = [('%s.tar.gz' % (version))]
 
-checksums = ['905ca864148af31e5d787e454ba7823e092b978e24511990ae52a5c28c43f8e3']
+checksums = ['a41e1066580ad065a72b6c76ad5504a62a62b94a01740a5e090556a9ffff759b']
 
 sanity_check_paths = {
     'files': [
-        'bin/PullGsAnalysisData.sh'
+        'bin/moveSamplesheets.sh'
     ],
     'dirs': [
         'bin/',
