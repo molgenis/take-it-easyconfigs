@@ -14,7 +14,7 @@ easyblock = 'Tarball'
 source_urls = [('http://github.com/molgenis/%s/archive/' % (name))]
 sources = [('%s.tar.gz' % (version))]
 
-checksums = ['a41e1066580ad065a72b6c76ad5504a62a62b94a01740a5e090556a9ffff759b']
+checksums = ['c190e37308988f02b9d06c2006ad35c4e8ebe1839b19ef759575252d30c6db59']
 
 sanity_check_paths = {
     'files': [
